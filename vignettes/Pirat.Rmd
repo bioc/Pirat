@@ -73,7 +73,8 @@ Note that `subbouyssie` is a list that contains two elements:
 and peptides in columns.
 2. `adj`, the adjacency matrix between peptides and proteins, containing either 
 booleans or 0s and 1s (no preprocessing or simplification is needed for this 
-matrix, Pirat will automatically build the PGs from it).
+matrix, Pirat will automatically build the PGs from it). Pirat converts a dense
+`adj` matrix to a sparse `Matrix` matrix before imputation.
 
 Slight imputation variations may occur for peptides belonging to very large 
 PGs, because the latter are randomly split into several smaller PGs with fixed 

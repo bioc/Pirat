@@ -12,7 +12,8 @@
 #' **peptides_ab**, the peptide or precursor abundance matrix to impute, with 
 #' samples in row and peptides or precursors in column; 
 #' **adj**, a n_peptide x n_protein adjacency matrix between peptides and 
-#' proteins containing 0 and 1, or TRUE and FALSE.
+#' proteins containing 0 and 1, or TRUE and FALSE. Dense adjacency matrices
+#' are automatically converted to sparse matrices from the Matrix package.
 #' Can contain: 
 #' **rnas_ab**, the mRNA normalized count matrix, with samples in 
 #' row and mRNAs in column;
@@ -56,6 +57,7 @@
 #' @import MASS
 #' @import invgamma
 #' @import graphics
+#' @importMethodsFrom Matrix t colSums rowSums which
 #'
 #' @return The imputed **data.pep.rna.mis$peptides_ab** table.
 #' @export
@@ -135,7 +137,10 @@ pipeline_llkimpute <- function(
     verbose = FALSE,
     version = "accelerated") {
   
-    
+    data.pep.rna.mis$adj <- Matrix::Matrix(
+      data.pep.rna.mis$adj,
+      sparse = TRUE
+    )
 
     if(degenerated == TRUE & extension[1] == "2") {
         stop("Incompatible arguments. \n 'extension == \"2\"' and 'degenerated == TRUE' are not compatible.")
@@ -197,7 +202,7 @@ pipeline_llkimpute <- function(
   if (extension == 'base' || extension == "2") { # No extension or 2 pep rule
     if (degenerated) { # Degenerated case (only for paper experiments)
       npep <- nrow(data.pep.rna.mis$adj)
-      data.pep.rna.mis$adj <- matrix(as.logical(diag(npep)), npep)
+      data.pep.rna.mis$adj <- Matrix::Diagonal(npep)
     }
     if (extension == "2") {
       min.pg.size2imp <- 2

@@ -7,7 +7,7 @@ Description: Pirat enables the imputation of missing values (either MNARs or
   the instrument censorship from the data available. It accounts for sibling
   peptides correlations and it can leverage complementary transcriptomics
   measurements. 
-Version: 1.7.0
+Version: 1.8.0
 Authors@R: 
   c(person(given = "Lucas", 
           family = "Etourneau", 
@@ -43,8 +43,8 @@ BiocViews: Proteomics,  MassSpectrometry
 Depends:
   R (>= 4.5.0)
 Imports:
-    basilisk, reticulate, progress, ggplot2, MASS, invgamma, grDevices, stats,
-    graphics, SummarizedExperiment, S4Vectors
+    basilisk, reticulate, progress, ggplot2, MASS, Matrix, invgamma, grDevices,
+    stats, graphics, SummarizedExperiment, S4Vectors
 Suggests: knitr, BiocStyle
 VignetteBuilder: knitr
 URL: https://github.com/edyp-lab/Pirat
